@@ -206,6 +206,7 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
+    <Content Include="script\магазин обуви.sql" />
     <Resource Include="Resources\Icon.ico" />
     <Resource Include="Resources\Icon.JPG" />
     <Resource Include="Resources\Icon.png" />
