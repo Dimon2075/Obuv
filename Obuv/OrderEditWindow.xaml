@@ -1,0 +1,83 @@
+﻿<Window x:Class="Obuv.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Obuv"
+        mc:Ignorable="d"
+        Title="ООО «Обувь» — Карточка заказа" Height="480" Width="500"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#7FFF00" Padding="15,0">
+            <Grid>
+                <TextBlock x:Name="TitleText" Text="Добавление заказа" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="Назад" Click="CancelBtn_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#FFFFFF"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="20,15">
+            <!-- 1. Артикул -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Артикул товара:" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="ProductCombo" Height="30">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <Run Text="{Binding Article}" FontWeight="Bold"/>
+                                    <Run Text=" — "/>
+                                    <Run Text="{Binding Name}"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Количество:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="QuantityBox" Text="1"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 2. Статус заказа (выпадающий список) -->
+            <TextBlock Text="Статус заказа:" Margin="0,0,0,3"/>
+            <ComboBox x:Name="StatusCombo" DisplayMemberPath="Name" Height="30" Margin="0,0,0,10"/>
+
+            <!-- 3. Адрес пункта выдачи -->
+            <TextBlock Text="Адрес пункта выдачи:" Margin="0,0,0,3"/>
+            <ComboBox x:Name="PickupPointCombo" DisplayMemberPath="Addres" Height="30" Margin="0,0,0,10"/>
+
+            <!-- 4 и 5. Дата заказа и Дата выдачи -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Дата заказа:" Margin="0,0,0,3"/>
+                    <DatePicker x:Name="OrderDatePicker" Height="30" FontFamily="Times New Roman" FontSize="14"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Дата выдачи (доставки):" Margin="0,0,0,3"/>
+                    <DatePicker x:Name="DeliveryDatePicker" Height="30" FontFamily="Times New Roman" FontSize="14"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,10">
+            <Button Content="Сохранить" Click="SaveBtn_Click" Width="120" FontWeight="Bold" Margin="0,0,10,0"/>
+            <Button Content="Назад" Click="CancelBtn_Click" Width="90" Background="#FFFFFF"/>
+        </StackPanel>
+    </Grid>
+</Window>
